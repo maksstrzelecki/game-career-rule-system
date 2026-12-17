@@ -1,0 +1,565 @@
+package pl.expert.knowledge
+
+rule "Ask Money"
+when
+    not Answer(topic == "Money")
+    not Question()
+then
+    insert(new Question("Money", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Productivity"
+when
+    Answer(topic == "Money", choice == Choice.YES)
+    not Answer(topic == "Productivity")
+    not Question()
+then
+    insert(new Question("Productivity", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Coding"
+when
+    Answer(topic == "Money", choice == Choice.YES)
+    Answer(topic == "Productivity", choice == Choice.YES)
+    not Answer(topic == "Coding")
+    not Question()
+then
+    insert(new Question("Coding", java.util.Arrays.asList(Choice.YES, Choice.NO, Choice.PAST)));
+end
+
+rule "Ask Responsibility"
+when
+    Answer(topic == "Money", choice == Choice.YES)
+    Answer(topic == "Productivity", choice == Choice.NO)
+    not Answer(topic == "Responsibility")
+    not Question()
+then
+    insert(new Question("Responsibility", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Vision"
+when
+    Answer(topic == "Money", choice == Choice.YES)
+    Answer(topic == "Productivity", choice == Choice.NO)
+    Answer(topic == "Responsibility", choice == Choice.NO)
+    not Answer(topic == "Vision")
+    not Question()
+then
+    insert(new Question("Vision", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Funding"
+when
+    Answer(topic == "Money", choice == Choice.YES)
+    Answer(topic == "Productivity", choice == Choice.NO)
+    Answer(topic == "Responsibility", choice == Choice.NO)
+    Answer(topic == "Vision", choice == Choice.NO)
+    not Answer(topic == "Funding")
+    not Question()
+then
+    insert(new Question("Funding", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Conscience"
+when
+    Answer(topic == "Money", choice == Choice.YES)
+    Answer(topic == "Productivity", choice == Choice.NO)
+    Answer(topic == "Responsibility", choice == Choice.NO)
+    Answer(topic == "Vision", choice == Choice.NO)
+    Answer(topic == "Funding", choice == Choice.YES)
+    not Answer(topic == "Conscience")
+    not Question()
+then
+    insert(new Question("Conscience", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Talent"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    not Answer(topic == "Talent")
+    not Question()
+then
+    insert(new Question("Talent", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Bitterness"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.NO)
+    not Answer(topic == "Bitterness")
+    not Question()
+then
+    insert(new Question("Bitterness", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Enthusiasm"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    not Answer(topic == "Enthusiasm")
+    not Question()
+then
+    insert(new Question("Enthusiasm", java.util.Arrays.asList(Choice.YES, Choice.NO, Choice.PRETEND)));
+end
+
+rule "Ask Sincerity"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    not Answer(topic == "Sincerity")
+    not Question()
+then
+    insert(new Question("Sincerity", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Importance"
+when
+    IndependentInterests()
+    not Answer(topic == "Importance")
+    not Question()
+then
+    insert(new Question("Importance", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Solo"
+when
+    IndependentInterests()
+    Answer(topic == "Importance", choice == Choice.YES)
+    not Answer(topic == "Solo")
+    not Question()
+then
+    insert(new Question("Solo", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Grammar"
+when
+    IndependentInterests()
+    Answer(topic == "Importance", choice == Choice.YES)
+    Answer(topic == "Solo", choice == Choice.NO)
+    not Answer(topic == "Grammar")
+    not Question()
+then
+    insert(new Question("Grammar", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Gaming"
+when
+    IndependentInterests()
+    Answer(topic == "Importance", choice == Choice.YES)
+    Answer(topic == "Solo", choice == Choice.NO)
+    Answer(topic == "Grammar", choice == Choice.NO)
+    not Answer(topic == "Gaming")
+    not Question()
+then
+    insert(new Question("Gaming", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask AsiaOrigin"
+when
+    IndependentInterests()
+    Answer(topic == "Importance", choice == Choice.YES)
+    Answer(topic == "Solo", choice == Choice.NO)
+    Answer(topic == "Grammar", choice == Choice.NO)
+    Answer(topic == "Gaming", choice == Choice.YES)
+    not Answer(topic == "AsiaOrigin")
+    not Question()
+then
+    insert(new Question("AsiaOrigin", java.util.Arrays.asList(Choice.KOREA, Choice.CHINA, Choice.NO)));
+end
+
+rule "Ask Appreciation"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    not Answer(topic == "Appreciation")
+    not Question()
+then
+    insert(new Question("Appreciation", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Visual"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    not Answer(topic == "Visual")
+    not Question()
+then
+    insert(new Question("Visual", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Tools"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.NO)
+    not Answer(topic == "Tools")
+    not Question()
+then
+    insert(new Question("Tools", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Spreadsheets"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.NO)
+    Answer(topic == "Tools", choice == Choice.NO)
+    not Answer(topic == "Spreadsheets")
+    not Question()
+then
+    insert(new Question("Spreadsheets", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Direction"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.NO)
+    Answer(topic == "Tools", choice == Choice.NO)
+    Answer(topic == "Spreadsheets", choice == Choice.YES)
+    not Answer(topic == "Direction")
+    not Question()
+then
+    insert(new Question("Direction", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Detail"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.NO)
+    Answer(topic == "Tools", choice == Choice.NO)
+    Answer(topic == "Spreadsheets", choice == Choice.YES)
+    Answer(topic == "Direction", choice == Choice.YES)
+    not Answer(topic == "Detail")
+    not Question()
+then
+    insert(new Question("Detail", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Combat"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.NO)
+    Answer(topic == "Tools", choice == Choice.NO)
+    Answer(topic == "Spreadsheets", choice == Choice.YES)
+    Answer(topic == "Direction", choice == Choice.YES)
+    Answer(topic == "Detail", choice == Choice.YES)
+    not Answer(topic == "Combat")
+    not Question()
+then
+    insert(new Question("Combat", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Creating"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.YES)
+    not Answer(topic == "Creating")
+    not Question()
+then
+    insert(new Question("Creating", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Art"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.YES)
+    Answer(topic == "Creating", choice == Choice.YES)
+    not Answer(topic == "Art")
+    not Question()
+then
+    insert(new Question("Art", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Patience"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.YES)
+    Answer(topic == "Creating", choice == Choice.YES)
+    Answer(topic == "Art", choice == Choice.NO)
+    not Answer(topic == "Patience")
+    not Question()
+then
+    insert(new Question("Patience", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask French"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.YES)
+    Answer(topic == "Creating", choice == Choice.YES)
+    Answer(topic == "Art", choice == Choice.YES)
+    not Answer(topic == "French")
+    not Question()
+then
+    insert(new Question("French", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Asian"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.YES)
+    Answer(topic == "Creating", choice == Choice.YES)
+    Answer(topic == "Art", choice == Choice.YES)
+    Answer(topic == "French", choice == Choice.NO)
+    not Answer(topic == "Asian")
+    not Question()
+then
+    insert(new Question("Asian", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Crates"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.YES)
+    Answer(topic == "Creating", choice == Choice.YES)
+    Answer(topic == "Art", choice == Choice.YES)
+    Answer(topic == "French", choice == Choice.NO)
+    Answer(topic == "Asian", choice == Choice.NO)
+    not Answer(topic == "Crates")
+    not Question()
+then
+    insert(new Question("Crates", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Solitude"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.NO)
+    not Answer(topic == "Solitude")
+    not Question()
+then
+    insert(new Question("Solitude", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Music"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.NO)
+    Answer(topic == "Solitude", choice == Choice.YES)
+    not Answer(topic == "Music")
+    not Question()
+then
+    insert(new Question("Music", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Effects"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.NO)
+    Answer(topic == "Solitude", choice == Choice.YES)
+    Answer(topic == "Music", choice == Choice.YES)
+    not Answer(topic == "Effects")
+    not Question()
+then
+    insert(new Question("Effects", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Movies"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.NO)
+    Answer(topic == "Solitude", choice == Choice.NO)
+    not Answer(topic == "Movies")
+    not Question()
+then
+    insert(new Question("Movies", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Errors"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.NO)
+    Answer(topic == "Solitude", choice == Choice.NO)
+    Answer(topic == "Movies", choice == Choice.NO)
+    not Answer(topic == "Errors")
+    not Question()
+then
+    insert(new Question("Errors", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Company"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.NO)
+    Answer(topic == "Solitude", choice == Choice.NO)
+    Answer(topic == "Movies", choice == Choice.NO)
+    Answer(topic == "Errors", choice == Choice.NO)
+    not Answer(topic == "Company")
+    not Question()
+then
+    insert(new Question("Company", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Celebrity"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.NO)
+    Answer(topic == "Solitude", choice == Choice.NO)
+    Answer(topic == "Movies", choice == Choice.YES)
+    not Answer(topic == "Celebrity")
+    not Question()
+then
+    insert(new Question("Celebrity", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Appearance"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.NO)
+    Answer(topic == "Solitude", choice == Choice.NO)
+    Answer(topic == "Movies", choice == Choice.YES)
+    Answer(topic == "Celebrity", choice == Choice.NO)
+    not Answer(topic == "Appearance")
+    not Question()
+then
+    insert(new Question("Appearance", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Male"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.NO)
+    Answer(topic == "Solitude", choice == Choice.NO)
+    Answer(topic == "Movies", choice == Choice.YES)
+    Answer(topic == "Celebrity", choice == Choice.NO)
+    Answer(topic == "Appearance", choice == Choice.YES)
+    not Answer(topic == "Male")
+    not Question()
+then
+    insert(new Question("Male", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "Ask Crafts"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.NO)
+    Answer(topic == "Solitude", choice == Choice.NO)
+    Answer(topic == "Movies", choice == Choice.YES)
+    Answer(topic == "Celebrity", choice == Choice.NO)
+    Answer(topic == "Appearance", choice == Choice.YES)
+    Answer(topic == "Male", choice == Choice.NO)
+    not Answer(topic == "Crafts")
+    not Question()
+then
+    insert(new Question("Crafts", java.util.Arrays.asList(Choice.YES, Choice.NO)));
+end
+
+rule "IndependentInterests from -Enthusiasm"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.NO)
+then
+    insert(new IndependentInterests());
+end
+
+rule "IndependentInterests from -Sincerity"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.NO)
+then
+    insert(new IndependentInterests());
+end
+
+rule "LeisureGaming from -Gaming"
+when
+    IndependentInterests()
+    Answer(topic == "Importance", choice == Choice.YES)
+    Answer(topic == "Solo", choice == Choice.NO)
+    Answer(topic == "Grammar", choice == Choice.NO)
+    Answer(topic == "Gaming", choice == Choice.NO)
+then
+    insert(new LeisureGaming());
+end
+
+rule "LeisureGaming from -AsiaOrigin"
+when
+    IndependentInterests()
+    Answer(topic == "Importance", choice == Choice.YES)
+    Answer(topic == "Solo", choice == Choice.NO)
+    Answer(topic == "Grammar", choice == Choice.NO)
+    Answer(topic == "Gaming", choice == Choice.YES)
+    Answer(topic == "AsiaOrigin", choice == Choice.NO)
+then
+    insert(new LeisureGaming());
+end

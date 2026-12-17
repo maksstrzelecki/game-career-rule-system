@@ -1,0 +1,531 @@
+package pl.expert.knowledge
+
+rule "Recommend Programmer"
+when
+    Answer(topic == "Money", choice == Choice.YES)
+    Answer(topic == "Productivity", choice == Choice.YES)
+    Answer(topic == "Coding", choice == Choice.YES)
+then
+    insert(new Recommendation("Programmer"));
+end
+
+rule "Recommend TechnicalLead"
+when
+    Answer(topic == "Money", choice == Choice.YES)
+    Answer(topic == "Productivity", choice == Choice.YES)
+    Answer(topic == "Coding", choice == Choice.PAST)
+then
+    insert(new Recommendation("TechnicalLead"));
+end
+
+rule "Recommend NoMatch"
+when
+    Answer(topic == "Money", choice == Choice.YES)
+    Answer(topic == "Productivity", choice == Choice.YES)
+    Answer(topic == "Coding", choice == Choice.NO)
+then
+    insert(new Recommendation("NoMatch"));
+end
+
+rule "Recommend Consultant"
+when
+    Answer(topic == "Money", choice == Choice.YES)
+    Answer(topic == "Productivity", choice == Choice.NO)
+    Answer(topic == "Responsibility", choice == Choice.YES)
+then
+    insert(new Recommendation("Consultant"));
+end
+
+rule "Recommend CreativeDirector"
+when
+    Answer(topic == "Money", choice == Choice.YES)
+    Answer(topic == "Productivity", choice == Choice.NO)
+    Answer(topic == "Responsibility", choice == Choice.NO)
+    Answer(topic == "Vision", choice == Choice.YES)
+then
+    insert(new Recommendation("CreativeDirector"));
+end
+
+rule "Recommend Producer"
+when
+    Answer(topic == "Money", choice == Choice.YES)
+    Answer(topic == "Productivity", choice == Choice.NO)
+    Answer(topic == "Responsibility", choice == Choice.NO)
+    Answer(topic == "Vision", choice == Choice.NO)
+    Answer(topic == "Funding", choice == Choice.NO)
+then
+    insert(new Recommendation("Producer"));
+end
+
+rule "Recommend StudioHead"
+when
+    Answer(topic == "Money", choice == Choice.YES)
+    Answer(topic == "Productivity", choice == Choice.NO)
+    Answer(topic == "Responsibility", choice == Choice.NO)
+    Answer(topic == "Vision", choice == Choice.NO)
+    Answer(topic == "Funding", choice == Choice.YES)
+    Answer(topic == "Conscience", choice == Choice.YES)
+then
+    insert(new Recommendation("StudioHead"));
+end
+
+rule "Recommend SocialStudioHead"
+when
+    Answer(topic == "Money", choice == Choice.YES)
+    Answer(topic == "Productivity", choice == Choice.NO)
+    Answer(topic == "Responsibility", choice == Choice.NO)
+    Answer(topic == "Vision", choice == Choice.NO)
+    Answer(topic == "Funding", choice == Choice.YES)
+    Answer(topic == "Conscience", choice == Choice.NO)
+then
+    insert(new Recommendation("SocialStudioHead"));
+end
+
+rule "Recommend Critic"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.NO)
+    Answer(topic == "Bitterness", choice == Choice.YES)
+then
+    insert(new Recommendation("Critic"));
+end
+
+rule "Recommend Reviewer"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.NO)
+    Answer(topic == "Bitterness", choice == Choice.NO)
+then
+    insert(new Recommendation("Reviewer"));
+end
+
+rule "Recommend Marketer"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.PRETEND)
+then
+    insert(new Recommendation("Marketer"));
+end
+
+rule "Recommend SocialEmployee"
+when
+    IndependentInterests()
+    Answer(topic == "Importance", choice == Choice.NO)
+then
+    insert(new Recommendation("SocialEmployee"));
+end
+
+rule "Recommend Indie"
+when
+    IndependentInterests()
+    Answer(topic == "Importance", choice == Choice.YES)
+    Answer(topic == "Solo", choice == Choice.YES)
+then
+    insert(new Recommendation("Indie"));
+end
+
+rule "Recommend Blogger"
+when
+    IndependentInterests()
+    Answer(topic == "Importance", choice == Choice.YES)
+    Answer(topic == "Solo", choice == Choice.NO)
+    Answer(topic == "Grammar", choice == Choice.YES)
+then
+    insert(new Recommendation("Blogger"));
+end
+
+rule "Recommend Gamer"
+when
+    LeisureGaming()
+then
+    insert(new Recommendation("Gamer"));
+end
+
+rule "Recommend Esports"
+when
+    IndependentInterests()
+    Answer(topic == "Importance", choice == Choice.YES)
+    Answer(topic == "Solo", choice == Choice.NO)
+    Answer(topic == "Grammar", choice == Choice.NO)
+    Answer(topic == "Gaming", choice == Choice.YES)
+    Answer(topic == "AsiaOrigin", choice == Choice.KOREA)
+then
+    insert(new Recommendation("Esports"));
+end
+
+rule "Recommend GoldFarmer"
+when
+    IndependentInterests()
+    Answer(topic == "Importance", choice == Choice.YES)
+    Answer(topic == "Solo", choice == Choice.NO)
+    Answer(topic == "Grammar", choice == Choice.NO)
+    Answer(topic == "Gaming", choice == Choice.YES)
+    Answer(topic == "AsiaOrigin", choice == Choice.CHINA)
+then
+    insert(new Recommendation("GoldFarmer"));
+end
+
+rule "Recommend LevelDesigner"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.NO)
+    Answer(topic == "Tools", choice == Choice.YES)
+then
+    insert(new Recommendation("LevelDesigner"));
+end
+
+rule "Recommend Writer"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.NO)
+    Answer(topic == "Tools", choice == Choice.NO)
+    Answer(topic == "Spreadsheets", choice == Choice.NO)
+then
+    insert(new Recommendation("Writer"));
+end
+
+rule "Recommend LeadDesigner"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.NO)
+    Answer(topic == "Tools", choice == Choice.NO)
+    Answer(topic == "Spreadsheets", choice == Choice.YES)
+    Answer(topic == "Direction", choice == Choice.NO)
+then
+    insert(new Recommendation("LeadDesigner"));
+end
+
+rule "Recommend EventScripter"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.NO)
+    Answer(topic == "Tools", choice == Choice.NO)
+    Answer(topic == "Spreadsheets", choice == Choice.YES)
+    Answer(topic == "Direction", choice == Choice.YES)
+    Answer(topic == "Detail", choice == Choice.NO)
+then
+    insert(new Recommendation("EventScripter"));
+end
+
+rule "Recommend CombatDesigner"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.NO)
+    Answer(topic == "Tools", choice == Choice.NO)
+    Answer(topic == "Spreadsheets", choice == Choice.YES)
+    Answer(topic == "Direction", choice == Choice.YES)
+    Answer(topic == "Detail", choice == Choice.YES)
+    Answer(topic == "Combat", choice == Choice.YES)
+then
+    insert(new Recommendation("CombatDesigner"));
+end
+
+rule "Recommend GameDesigner"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.NO)
+    Answer(topic == "Tools", choice == Choice.NO)
+    Answer(topic == "Spreadsheets", choice == Choice.YES)
+    Answer(topic == "Direction", choice == Choice.YES)
+    Answer(topic == "Detail", choice == Choice.YES)
+    Answer(topic == "Combat", choice == Choice.NO)
+then
+    insert(new Recommendation("GameDesigner"));
+end
+
+rule "Recommend ArtDirector"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.YES)
+    Answer(topic == "Creating", choice == Choice.NO)
+then
+    insert(new Recommendation("ArtDirector"));
+end
+
+rule "Recommend Animator"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.YES)
+    Answer(topic == "Creating", choice == Choice.YES)
+    Answer(topic == "Art", choice == Choice.NO)
+    Answer(topic == "Patience", choice == Choice.YES)
+then
+    insert(new Recommendation("Animator"));
+end
+
+rule "Recommend Artist3D"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.YES)
+    Answer(topic == "Creating", choice == Choice.YES)
+    Answer(topic == "Art", choice == Choice.NO)
+    Answer(topic == "Patience", choice == Choice.NO)
+then
+    insert(new Recommendation("Artist3D"));
+end
+
+rule "Recommend ComicArtist"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.YES)
+    Answer(topic == "Creating", choice == Choice.YES)
+    Answer(topic == "Art", choice == Choice.YES)
+    Answer(topic == "French", choice == Choice.YES)
+then
+    insert(new Recommendation("ComicArtist"));
+end
+
+rule "Recommend ConceptArtist"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.YES)
+    Answer(topic == "Creating", choice == Choice.YES)
+    Answer(topic == "Art", choice == Choice.YES)
+    Answer(topic == "French", choice == Choice.NO)
+    Answer(topic == "Asian", choice == Choice.YES)
+then
+    insert(new Recommendation("ConceptArtist"));
+end
+
+rule "Recommend EnvironmentArtist"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.YES)
+    Answer(topic == "Creating", choice == Choice.YES)
+    Answer(topic == "Art", choice == Choice.YES)
+    Answer(topic == "French", choice == Choice.NO)
+    Answer(topic == "Asian", choice == Choice.NO)
+    Answer(topic == "Crates", choice == Choice.YES)
+then
+    insert(new Recommendation("EnvironmentArtist"));
+end
+
+rule "Recommend Artist2D"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.YES)
+    Answer(topic == "Visual", choice == Choice.YES)
+    Answer(topic == "Creating", choice == Choice.YES)
+    Answer(topic == "Art", choice == Choice.YES)
+    Answer(topic == "French", choice == Choice.NO)
+    Answer(topic == "Asian", choice == Choice.NO)
+    Answer(topic == "Crates", choice == Choice.NO)
+then
+    insert(new Recommendation("Artist2D"));
+end
+
+rule "Recommend OfficeIT"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.NO)
+    Answer(topic == "Solitude", choice == Choice.YES)
+    Answer(topic == "Music", choice == Choice.NO)
+then
+    insert(new Recommendation("OfficeIT"));
+end
+
+rule "Recommend SoundDesigner"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.NO)
+    Answer(topic == "Solitude", choice == Choice.YES)
+    Answer(topic == "Music", choice == Choice.YES)
+    Answer(topic == "Effects", choice == Choice.YES)
+then
+    insert(new Recommendation("SoundDesigner"));
+end
+
+rule "Recommend Composer"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.NO)
+    Answer(topic == "Solitude", choice == Choice.YES)
+    Answer(topic == "Music", choice == Choice.YES)
+    Answer(topic == "Effects", choice == Choice.NO)
+then
+    insert(new Recommendation("Composer"));
+end
+
+rule "Recommend QualityAssurance"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.NO)
+    Answer(topic == "Solitude", choice == Choice.NO)
+    Answer(topic == "Movies", choice == Choice.NO)
+    Answer(topic == "Errors", choice == Choice.YES)
+then
+    insert(new Recommendation("QualityAssurance"));
+end
+
+rule "Recommend GuildLeader"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.NO)
+    Answer(topic == "Solitude", choice == Choice.NO)
+    Answer(topic == "Movies", choice == Choice.NO)
+    Answer(topic == "Errors", choice == Choice.NO)
+    Answer(topic == "Company", choice == Choice.YES)
+then
+    insert(new Recommendation("GuildLeader"));
+end
+
+rule "Recommend CommunityManager"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.NO)
+    Answer(topic == "Solitude", choice == Choice.NO)
+    Answer(topic == "Movies", choice == Choice.NO)
+    Answer(topic == "Errors", choice == Choice.NO)
+    Answer(topic == "Company", choice == Choice.NO)
+then
+    insert(new Recommendation("CommunityManager"));
+end
+
+rule "Recommend VoiceActor"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.NO)
+    Answer(topic == "Solitude", choice == Choice.NO)
+    Answer(topic == "Movies", choice == Choice.YES)
+    Answer(topic == "Celebrity", choice == Choice.YES)
+then
+    insert(new Recommendation("VoiceActor"));
+end
+
+rule "Recommend MotionCapture"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.NO)
+    Answer(topic == "Solitude", choice == Choice.NO)
+    Answer(topic == "Movies", choice == Choice.YES)
+    Answer(topic == "Celebrity", choice == Choice.NO)
+    Answer(topic == "Appearance", choice == Choice.NO)
+then
+    insert(new Recommendation("MotionCapture"));
+end
+
+rule "Recommend CoverModel"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.NO)
+    Answer(topic == "Solitude", choice == Choice.NO)
+    Answer(topic == "Movies", choice == Choice.YES)
+    Answer(topic == "Celebrity", choice == Choice.NO)
+    Answer(topic == "Appearance", choice == Choice.YES)
+    Answer(topic == "Male", choice == Choice.YES)
+then
+    insert(new Recommendation("CoverModel"));
+end
+
+rule "Recommend Cosplayer"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.NO)
+    Answer(topic == "Solitude", choice == Choice.NO)
+    Answer(topic == "Movies", choice == Choice.YES)
+    Answer(topic == "Celebrity", choice == Choice.NO)
+    Answer(topic == "Appearance", choice == Choice.YES)
+    Answer(topic == "Male", choice == Choice.NO)
+    Answer(topic == "Crafts", choice == Choice.YES)
+then
+    insert(new Recommendation("Cosplayer"));
+end
+
+rule "Recommend BoothBabe"
+when
+    Answer(topic == "Money", choice == Choice.NO)
+    Answer(topic == "Talent", choice == Choice.YES)
+    Answer(topic == "Enthusiasm", choice == Choice.YES)
+    Answer(topic == "Sincerity", choice == Choice.YES)
+    Answer(topic == "Appreciation", choice == Choice.NO)
+    Answer(topic == "Solitude", choice == Choice.NO)
+    Answer(topic == "Movies", choice == Choice.YES)
+    Answer(topic == "Celebrity", choice == Choice.NO)
+    Answer(topic == "Appearance", choice == Choice.YES)
+    Answer(topic == "Male", choice == Choice.NO)
+    Answer(topic == "Crafts", choice == Choice.NO)
+then
+    insert(new Recommendation("BoothBabe"));
+end

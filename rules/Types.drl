@@ -1,0 +1,25 @@
+package pl.expert.knowledge
+
+declare enum Choice
+    YES, NO, PAST, PRETEND, KOREA, CHINA;
+end
+
+declare Answer
+    topic : String
+    choice : Choice
+end
+
+declare Question
+    topic : String
+    options : java.util.List
+end
+
+declare Recommendation
+    role : String
+end
+
+declare IndependentInterests
+end
+
+declare LeisureGaming
+end

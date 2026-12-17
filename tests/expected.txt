@@ -1,0 +1,8 @@
+Programmer NoMatch TechnicalLead Consultant CreativeDirector StudioHead SocialStudioHead Producer
+ComicArtist ConceptArtist EnvironmentArtist Artist2D Animator Artist3D ArtDirector
+LevelDesigner CombatDesigner GameDesigner EventScripter LeadDesigner Writer
+SoundDesigner Composer OfficeIT VoiceActor CoverModel Cosplayer BoothBabe MotionCapture
+QualityAssurance GuildLeader CommunityManager
+Indie Blogger Esports GoldFarmer Gamer Gamer SocialEmployee
+Indie Blogger Esports GoldFarmer Gamer Gamer SocialEmployee
+Marketer Critic Reviewer
